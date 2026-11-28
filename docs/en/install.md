@@ -27,11 +27,11 @@ download the archive for your OS from the latest release.
 
 Each archive also contains `LICENSE.md`, `LICENSE.ja.md` and `THIRD_PARTY_NOTICES.md`.
 
-!!! tip "Which Windows archive do I need?"
-
-    Open **Settings → System → About** and look at **System type**. If it says *ARM-based
-    processor*, take the `arm64` archive; otherwise take `x86_64`. On Windows 11 an Arm PC can also
-    run the x86_64 build through emulation, but the arm64 build runs natively, without that cost.
+> [!TIP] Which Windows archive do I need?
+>
+> Open **Settings → System → About** and look at **System type**. If it says *ARM-based
+> processor*, take the `arm64` archive; otherwise take `x86_64`. On Windows 11 an Arm PC can also
+> run the x86_64 build through emulation, but the arm64 build runs natively, without that cost.
 
 ### Verifying your download (optional)
 
@@ -62,26 +62,26 @@ Get-FileHash .\SSConverterGUI_<version>_<arch>.zip -Algorithm SHA256
 The application is code-signed with a CRI Middleware Developer ID certificate and notarized by
 Apple, so it opens normally.
 
-!!! warning "If macOS reports the app as damaged or from an unidentified developer"
-
-    The file may have been altered in transit, or may not be an official build. Delete it, download the
-    archive again from the
-    [Releases](https://github.com/cri-middleware/SSConverterGUI/releases) page, and verify it
-    against `SHA256SUMS` as shown above.
+> [!WARNING] If macOS reports the app as damaged or from an unidentified developer
+>
+> The file may have been altered in transit, or may not be an official build. Delete it, download the
+> archive again from the
+> [Releases](https://github.com/cri-middleware/SSConverterGUI/releases) page, and verify it
+> against `SHA256SUMS` as shown above.
 
 ### Windows
 
 1. Right-click the `.zip`, choose **Extract All**, and unpack it wherever you like.
 2. Run `SSConverterGUI.exe`.
 
-!!! warning "SmartScreen warning on first launch"
-
-    The Windows executable is **not** code-signed, so Windows shows a blue
-    **"Windows protected your PC"** dialog the first time you run it. This is expected: it reflects
-    the absence of a signature, not a problem detected in the application.
-
-    To continue, click **More info**, then **Run anyway**. If you would rather confirm the file
-    first, verify it against `SHA256SUMS` as shown above.
+> [!WARNING] SmartScreen warning on first launch
+>
+> The Windows executable is **not** code-signed, so Windows shows a blue
+> **"Windows protected your PC"** dialog the first time you run it. This is expected: it reflects
+> the absence of a signature, not a problem detected in the application.
+>
+> To continue, click **More info**, then **Run anyway**. If you would rather confirm the file
+> first, verify it against `SHA256SUMS` as shown above.
 
 Once the application starts, continue to [Usage](usage.md).
 
