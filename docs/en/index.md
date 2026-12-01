@@ -43,6 +43,8 @@ one that fits your workflow:
 ## Related links
 
 - [SpriteStudio Docs](https://cri-middleware.github.io/SpriteStudio-Docs/) — the documentation
-  portal for the SDK and its official players.
+  portal for the SDK and its official players, with a
+  [glossary](https://cri-middleware.github.io/SpriteStudio-Docs/sdk/glossary/#-authoring---spritestudio-side) of SpriteStudio's terms
+  and [how to hand these docs to an AI assistant](https://cri-middleware.github.io/SpriteStudio-Docs/ai/docs/).
 - [SpriteStudio-SDK](https://github.com/cri-middleware/SpriteStudio-SDK) — the SDK itself,
   providing the `ssconverter` crate this application wraps.
