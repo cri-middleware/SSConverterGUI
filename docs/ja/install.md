@@ -17,9 +17,9 @@
 
 | OS | ファイル |
 |---|---|
-| macOS (Apple Silicon / Intel) | `SSConverterGUI_<version>_universal.tar.gz` |
-| Windows (x86_64) | `SSConverterGUI_<version>_x86_64.zip` |
-| Windows on Arm | `SSConverterGUI_<version>_arm64.zip` |
+| macOS (Apple Silicon / Intel) | `SSConverterGUI_<version>_macos-universal.tar.gz` |
+| Windows (x86_64) | `SSConverterGUI_<version>_windows-x86_64.zip` |
+| Windows on Arm | `SSConverterGUI_<version>_windows-arm64.zip` |
 
 いずれのアーカイブにも `LICENSE.md`、`LICENSE.ja.md`、`THIRD_PARTY_NOTICES.md` が同梱されています。
 
@@ -40,7 +40,7 @@ grep universal SHA256SUMS | shasum -a 256 -c
 Windows (PowerShell) の場合 — 表示されたハッシュ値を `SHA256SUMS` の該当行と見比べてください（PowerShell は大文字、`SHA256SUMS` は小文字で表示します）:
 
 ```powershell
-Get-FileHash .\SSConverterGUI_<version>_<arch>.zip -Algorithm SHA256
+Get-FileHash .\SSConverterGUI_<version>_windows-<arch>.zip -Algorithm SHA256
 ```
 
 ## アプリケーションの起動

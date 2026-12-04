@@ -29,7 +29,7 @@ Comprehensive documentation is available in the `docs/` folder:
 
 Requires **macOS 10.15+** (universal) or **Windows 10/11** (x86_64 and Arm builds). Every build is portable — no installer. SSConverter GUI supports projects authored in **SpriteStudio 7.6 or later**, which is what the `.ssab` / `.ssqb` formats are defined against.
 
-1. **Download**: Get the archive for your OS and CPU from [Releases](https://github.com/cri-middleware/SSConverterGUI/releases) — `SSConverterGUI_<version>_universal.tar.gz` on macOS, `SSConverterGUI_<version>_x86_64.zip` or `…_arm64.zip` on Windows — unpack it, and run it. The Windows `.exe` is unsigned, so SmartScreen prompts on first launch — see the [Installation Guide](./docs/en/install.md).
+1. **Download**: Get the archive for your OS and CPU from [Releases](https://github.com/cri-middleware/SSConverterGUI/releases) — `SSConverterGUI_<version>_macos-universal.tar.gz` on macOS, `SSConverterGUI_<version>_windows-x86_64.zip` or `…_windows-arm64.zip` on Windows — unpack it, and run it. The Windows `.exe` is unsigned, so SmartScreen prompts on first launch — see the [Installation Guide](./docs/en/install.md).
 2. **Select**: Drag & drop a `.sspj` file — or a folder containing several — onto the **"📥 Target .sspj File or Folder"** area.
 3. **Convert**: Click the **"⚡ Convert"** button. The badge beside it gives the status, and the log below reports each project. The output is a folder named after the project, next to its `.sspj` (`<name>_emb/` with **Embedded Assets** checked); **"📂 Reveal Output"** opens it.
 

@@ -7,7 +7,7 @@
 # calls. Running this directly is fine — it is the whole build for one arch —
 # but the checks are there.
 #
-# Output: dist-release\SSConverterGUI_<version>_<arch>.zip
+# Output: dist-release\SSConverterGUI_<version>_windows-<arch>.zip
 #
 # arm64 cross-compiles from an x86_64 host — what CI does, and the same approach as
 # the SDK's scripts/release-windows-arm64.ps1. It needs the "MSVC v143 - VS 2022
@@ -89,7 +89,7 @@ try {
         Invoke-Checked node scripts/generate-npm-notices.mjs $notices
     }
 
-    $zip = Join-Path $outDir "SSConverterGUI_${version}_${Arch}.zip"
+    $zip = Join-Path $outDir "SSConverterGUI_${version}_windows-${Arch}.zip"
     if (Test-Path $zip) { Remove-Item $zip -Force }
     Compress-Archive -Path "$staging/*" -DestinationPath $zip
 
