@@ -1,7 +1,6 @@
 # ⚠️ Limitations & Scope
 
-What this application does and does not do. Every official player publishes a page like this;
-this is the converter's.
+What this application does and does not do.
 
 ## What it is
 
@@ -12,22 +11,36 @@ specific to this tool: the output of a conversion here, of `ssconverter-cli`, an
 importer are the same bytes.
 
 That is the useful thing to know when something looks wrong: **if an animation converts here and
-draws incorrectly in a player, the conversion is not where to look.** What each player can and
-cannot draw is on that player's own Limitations page, and what none of them draw yet is on
-[Shared Limitations](https://cri-middleware.github.io/SpriteStudio-Docs/sdk/limitations/).
+draws incorrectly in a player, this application is not where to look** — the player's own importer
+would have written the same file. What each player can and cannot draw is on that player's own
+Limitations page, and what none of them draw yet is on
+[Shared Limitations](https://cri-middleware.github.io/SpriteStudio-Docs/sdk/limitations/). If
+neither lists it, [open an issue](https://github.com/cri-middleware/SSConverterGUI/issues) with the
+text **Copy** puts on the clipboard, and say it is a conversion problem.
 
 ## Input
 
 | | |
 |---|---|
 | Project version | **SpriteStudio 7.6 or later** is supported. The `.ssab` / `.ssqb` formats are defined against it. |
-| What is read | The `.sspj` and every file it references, from the `.ssae` and `.ssce` to the images and sounds. Point the app at the `.sspj`; the rest is found from it. The images and sounds have to sit in the `.sspj`'s folder or below it: one that is missing, outside that folder, or given as an absolute path fails that project, with the converter's reason in the result. |
+| What is read | The `.sspj` and every file it references, from the `.ssae` and `.ssce` to the images and sounds. Point the app at the `.sspj`; the rest is found from it. |
 | What is written | **`.ssab`** for animations, **`.ssqb`** for sequences. One `.sspj` yields one `.ssab` per animation pack. |
 
 **Embedded Assets** bakes the images and sounds into the binary instead of leaving them beside it.
-Embedded is one self-contained file; non-embedded keeps them replaceable and shared between packs.
-Every player loads non-embedded, but not every player loads embedded — see
+Embedded is one self-contained file; reference keeps them replaceable and shared between packs.
+Every player loads reference, but not every player loads embedded — see
 [Reference and embedded](https://cri-middleware.github.io/SpriteStudio-Docs/overview/conversion/#reference-and-embedded).
+
+## Images and sounds stay inside the project folder
+
+The converter reads a project's images and sounds only from the `.sspj`'s folder or below it. A
+project fails when one of them is:
+
+- missing;
+- outside that folder, as in `../shared/hero.png`;
+- given as an absolute path.
+
+The result names the file and the reason, and the other projects in a batch still convert.
 
 ## Platforms
 
@@ -66,29 +79,14 @@ The walk does pass over some folders without a message:
 
 A project missing from a batch that reported no warning is most likely under one of these.
 
-## One failure does not stop the batch
-
-Each `.sspj` is converted on its own. A project that fails is reported with its **full path** — in a
-real batch nearly every project is called `project.sspj` — and the run continues to the next one.
-The badge at the end then counts both, as in `3 ok / 1 failed`.
-
-Cancelling is different: it stops the whole batch at the file in flight. The projects finished
-before it keep their output, the badge says how far the run got, and if any converted, the run is
-kept in the history. The file in flight may have written part of its output — the converter creates
-its folder, writes the binaries and then copies the images and sounds, and a stop can land between any two —
-so convert that project again before using what is in its folder.
-
-Closing the window or quitting during a run ends it at once, which can also cut short a file being
-written, even one left by an earlier conversion. Convert that project again in that case too.
-
 ## Not in scope
 
 - **Playback and preview.** The app converts; it does not draw. To see an animation, use a player
   or the [browser demos](https://cri-middleware.github.io/SpriteStudio-Docs/overview/try-it/).
 - **Editing.** Nothing here modifies a `.sspj`. That is SpriteStudio's job.
 - **Reversing a conversion.** `.ssab` is a playback format; there is no path back to `.sspj`.
-- **Watching a folder.** Conversion runs when you ask for it. A player that re-converts on save
-  does that in its own editor integration — SpriteStudio Player for Godot's import dock,
-  SpriteStudio Player for Unity's importer, SpriteStudio Player for Ren'Py's auto importer.
+- **Watching a folder.** Conversion runs when you ask for it. After you edit a project in
+  SpriteStudio, its entry in the [conversion history](usage.md#conversion-history) converts it again
+  with the same settings in one click.
 - **CI.** Use [`ssconverter-cli`](https://github.com/cri-middleware/SpriteStudio-SDK/tree/HEAD/cli) — a GUI in a
   pipeline is the wrong shape, and the two produce identical output.

@@ -14,8 +14,6 @@ A cross-platform GUI application for converting SpriteStudio project files (`.ss
 
 ## 📚 Documentation
 
-Comprehensive documentation is available in the `docs/` folder:
-
 - [**Documentation site (hosted)**](https://cri-middleware.github.io/SSConverterGUI/)
 - [**Documentation (English)**](./docs/en/index.md)
 - [**ドキュメント (日本語)**](./docs/ja/index.md)
@@ -53,7 +51,7 @@ No `.sspj` of your own yet? SpriteStudio's [official sample data](https://www.we
 ## 🛠️ Building from Source
 
 This project uses `SpriteStudio-SDK` as a submodule for the core conversion logic, so clone with `--recursive`.
-It requires Node.js (v26+), `pnpm`, and the Rust toolchain.
+It needs Node.js (v26 recommended), `pnpm`, and the Rust toolchain.
 
 ```bash
 git clone --recursive https://github.com/cri-middleware/SSConverterGUI.git
