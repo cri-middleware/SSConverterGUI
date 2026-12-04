@@ -39,14 +39,14 @@ $ErrorActionPreference = "Stop"
 $app = Split-Path -Leaf $PSCommandPath
 $rootDirectory = Split-Path -Parent (Split-Path -Parent $PSCommandPath)
 
-# The archives a release is made of: one per matrix entry, named by the arch the
-# entry builds. Adding a matrix entry means adding it here, which is deliberate
-# -- the list is what makes a missing platform an error rather than a smaller
-# release.
+# The archives a release is made of: one per matrix entry, named by the OS and
+# arch the entry builds. Adding a matrix entry means adding it here, which is
+# deliberate -- the list is what makes a missing platform an error rather than a
+# smaller release.
 $expected = @(
-    @{ arch = "universal"; ext = "tar.gz" },
-    @{ arch = "x86_64";    ext = "zip" },
-    @{ arch = "arm64";     ext = "zip" }
+    @{ platform = "macos-universal"; ext = "tar.gz" },
+    @{ platform = "windows-x86_64";  ext = "zip" },
+    @{ platform = "windows-arm64";   ext = "zip" }
 )
 
 # What a build run on this machine can produce. The universal .tar.gz is
@@ -199,7 +199,7 @@ function Write-Step($message) {
 
 $failed = New-Object System.Collections.Generic.List[string]
 
-$names = foreach ($spec in $expected) { "SSConverterGUI_${version}_$($spec.arch).$($spec.ext)" }
+$names = foreach ($spec in $expected) { "SSConverterGUI_${version}_$($spec.platform).$($spec.ext)" }
 
 # Anything named like a release archive but not one of this release's is either
 # a stale build from an earlier version or a name nobody expects -- both end up
@@ -261,7 +261,7 @@ function Get-Sha256($file) { (Get-FileHash -Algorithm SHA256 -Path $file).Hash.T
 # have produced the others, so only those are required; collecting is the phase
 # where the whole release has arrived, and every archive is.
 if ($build -eq "yes") {
-    $required = foreach ($target in $building) { "SSConverterGUI_${version}_$target.zip" }
+    $required = foreach ($target in $building) { "SSConverterGUI_${version}_windows-$target.zip" }
 } else {
     $required = $names
 }

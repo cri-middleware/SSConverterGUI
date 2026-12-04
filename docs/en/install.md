@@ -21,9 +21,9 @@ download the archive for your OS from the latest release.
 
 | OS | File |
 |---|---|
-| macOS (Apple Silicon / Intel) | `SSConverterGUI_<version>_universal.tar.gz` |
-| Windows (x86_64) | `SSConverterGUI_<version>_x86_64.zip` |
-| Windows on Arm | `SSConverterGUI_<version>_arm64.zip` |
+| macOS (Apple Silicon / Intel) | `SSConverterGUI_<version>_macos-universal.tar.gz` |
+| Windows (x86_64) | `SSConverterGUI_<version>_windows-x86_64.zip` |
+| Windows on Arm | `SSConverterGUI_<version>_windows-arm64.zip` |
 
 Each archive also contains `LICENSE.md`, `LICENSE.ja.md` and `THIRD_PARTY_NOTICES.md`.
 
@@ -48,7 +48,7 @@ On Windows (PowerShell) — compare the printed hash against the matching line i
 (PowerShell prints it in upper case, `SHA256SUMS` in lower case):
 
 ```powershell
-Get-FileHash .\SSConverterGUI_<version>_<arch>.zip -Algorithm SHA256
+Get-FileHash .\SSConverterGUI_<version>_windows-<arch>.zip -Algorithm SHA256
 ```
 
 ## Running the application

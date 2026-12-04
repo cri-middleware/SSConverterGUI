@@ -38,16 +38,16 @@ set -euo pipefail
 APP="$(basename "$0")"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
-# The archives a release is made of: one per matrix entry, named by the arch the
-# entry builds. Adding a matrix entry means adding it here, which is deliberate
-# -- the list is what makes a missing platform an error rather than a smaller
-# release.
+# The archives a release is made of: one per matrix entry, named by the OS and
+# arch the entry builds. Adding a matrix entry means adding it here, which is
+# deliberate -- the list is what makes a missing platform an error rather than a
+# smaller release.
 #
-#   <arch>:<extension>
-EXPECTED="universal:tar.gz x86_64:zip arm64:zip"
+#   <os>-<arch>:<extension>
+EXPECTED="macos-universal:tar.gz windows-x86_64:zip windows-arm64:zip"
 
 # What a build run on this machine produces. The other two are build-release.ps1's.
-BUILT="universal:tar.gz"
+BUILT="macos-universal:tar.gz"
 
 # --- options --------------------------------------------------------------
 
@@ -305,9 +305,9 @@ if [ "$VERIFY" = "yes" ]; then
 
   FAILED=""
   for spec in $REQUIRED; do
-    arch="${spec%%:*}"
+    platform="${spec%%:*}"
     ext="${spec#*:}"
-    name="SSConverterGUI_${VERSION}_${arch}.${ext}"
+    name="SSConverterGUI_${VERSION}_${platform}.${ext}"
     if [ ! -f "$IN/$name" ]; then
       if [ "$BUILD" = "yes" ]; then
         fail "$name is missing (the build produced nothing, or named it differently)"

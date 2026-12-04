@@ -6,7 +6,7 @@
 # archive that came out of it, and that is what the workflow calls. Running this
 # directly is fine — it is the whole macOS build — but the checks are there.
 #
-# Output: dist-release/SSConverterGUI_<version>_universal.tar.gz
+# Output: dist-release/SSConverterGUI_<version>_macos-universal.tar.gz
 #
 # Code signing and notarization are opt-in via the environment — see the block
 # below.
@@ -44,7 +44,7 @@ app_dir="src-tauri/target/universal-apple-darwin/release/bundle/macos"
 # extension is an application bundle to LaunchServices, and double-clicking one
 # with no Contents/ fails with "damaged or incomplete". The tar carries its own
 # root directory of the same name so every extractor produces exactly this.
-stage_name="SSConverterGUI_${version}_universal"
+stage_name="SSConverterGUI_${version}_macos-universal"
 archive="${stage_name}.tar.gz"
 
 echo "==> SSConverterGUI ${version} — macOS universal"
