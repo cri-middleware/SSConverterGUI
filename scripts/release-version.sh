@@ -15,7 +15,7 @@
 # The tag is what names a release -- release.yml is dispatched from a v* tag and
 # takes the name from that ref. This is what the tag *must* be: build-release.sh
 # refuses a tag that disagrees, because a Release called v1.2.3 carrying
-# SSConverterGUI_1.2.4_universal.tar.gz is worse than no release at all.
+# SSConverterGUI_1.2.4_macos-universal.tar.gz is worse than no release at all.
 set -euo pipefail
 
 APP="$(basename "$0")"
