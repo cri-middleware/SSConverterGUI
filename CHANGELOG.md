@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [7.0.0-beta.2] - 2026-12-04
+
+### Changed
+- **Distribution**: Each release archive names its OS as well as its architecture: `SSConverterGUI_<version>_macos-universal.tar.gz`, `SSConverterGUI_<version>_windows-x86_64.zip` and `SSConverterGUI_<version>_windows-arm64.zip`.
+- **Dependencies**: Tauri 2.13.
+- **Documentation**: Usage keeps the conversion to six short steps, with sections on where the output goes, what the end of a run shows and what stopping one leaves. Limitations gives images and sounds outside the project folder a section of their own, and the home page points to SpriteStudio's sample data.
+
 ## [7.0.0-beta.1] - 2026-11-18
 
 ### Added
@@ -15,4 +22,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Distribution**: Portable builds — Windows `.zip` (portable exe, x86_64 and arm64) and macOS universal `.tar.gz` (signed & notarized).
 - **Documentation**: Bilingual (EN/JA) README and documentation site.
 
+[7.0.0-beta.2]: https://github.com/cri-middleware/SSConverterGUI/releases/tag/v7.0.0-beta.2
 [7.0.0-beta.1]: https://github.com/cri-middleware/SSConverterGUI/releases/tag/v7.0.0-beta.1
