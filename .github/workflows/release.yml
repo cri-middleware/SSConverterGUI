@@ -114,7 +114,7 @@ jobs:
       # is identical on each runner; the release scripts regenerate it per build
       # only so every archive is self-contained.
       - name: Install cargo-about
-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: cargo-about
 
@@ -273,7 +273,7 @@ jobs:
 
       - name: Create GitHub Release
         if: steps.release.outputs.draft == 'true'
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: |
             release-dist/*.tar.gz
