@@ -32,7 +32,10 @@ If you find a bug, please check if it relates to the GUI (e.g. file selection, U
    [Coding Standards](#coding-standards), then check your change in the running app with
    `pnpm run tauri dev`. `pnpm test` covers the frontend's helpers only, and the Rust tests only what the
    backend reads out of the converter, so also convert a real `.sspj` in the app.
-4. Submit a Pull Request.
+4. Note what users will notice — a fix, a new feature, a change in behaviour, a dependency the release ships —
+   under `## [Unreleased]` in `CHANGELOG.md`, adding the heading if there is none. A release gives that section
+   its version and date.
+5. Submit a Pull Request.
 
 ## Development Environment
 Please refer to the [Development Guide](./docs/en/development.md) for detailed prerequisites and setup instructions.
@@ -80,7 +83,8 @@ SSConverter GUI にご関心をお寄せいただき、ありがとうござい�
 1. リポジトリをフォークしてください。
 2. サブモジュールを取得するため、必ず `--recursive` オプションを付けてクローンしてください。
 3. `pnpm test` と `pnpm run build`（型チェック）を実行し、バックエンドを変更した場合は[コーディング規約](#コーディング規約)の Rust のチェックも実行したうえで、`pnpm run tauri dev` で起動したアプリで変更を確認してください。`pnpm test` が見るのはフロントエンドの補助関数だけで、Rust のテストが見るのもバックエンドがコンバータから読み取る部分だけです。実際の `.sspj` もアプリで変換してください。
-4. プルリクエストを送信してください。
+4. 利用者に見える変更（修正・機能の追加・挙動の変更・リリースに含まれる依存の更新）は、`CHANGELOG.md` の `## [Unreleased]` に書いてください。見出しが無ければ足してください。リリースのときに、その節に版と日付が付きます。
+5. プルリクエストを送信してください。
 
 ## 開発環境のセットアップ
 必要な環境やセットアップ手順については、[開発者向けガイド](./docs/ja/development.md)を参照してください。
