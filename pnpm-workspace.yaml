@@ -1,5 +1,5 @@
 minimumReleaseAgeExclude:
-  - vite@8.3.6
+  - vite@8.3.6 || 8.4.3
   - '@tauri-apps/cli-darwin-arm64@2.12.4 || 2.12.5'
   - '@tauri-apps/cli-darwin-x64@2.12.4 || 2.12.5'
   - '@tauri-apps/cli-linux-arm-gnueabihf@2.12.4 || 2.12.5'
