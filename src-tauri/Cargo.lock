@@ -3030,7 +3030,7 @@ dependencies = [
 
 [[package]]
 name = "ssconverter-gui"
-version = "7.0.0-beta.2"
+version = "7.0.0"
 dependencies = [
  "serde",
  "serde_json",
