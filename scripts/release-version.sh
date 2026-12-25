@@ -3,8 +3,8 @@
 # Print the app version -- what a release should be tagged as, and what every
 # release archive is named after.
 #
-#   scripts/release-version.sh          # 7.0.0-beta.1
-#   v$(scripts/release-version.sh)      # v7.0.0-beta.1  -- the git tag
+#   scripts/release-version.sh          # 7.0.0
+#   v$(scripts/release-version.sh)      # v7.0.0  -- the git tag
 #
 # It is `version` in package.json, which is the single source: tauri.conf.json
 # reads it (`"version": "../package.json"`), the `get_versions` command surfaces
