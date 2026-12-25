@@ -21,9 +21,7 @@ Please refer to [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
 - **Lightweight Frontend:** This project intentionally avoids heavy frontend frameworks (like React or Vue) to keep the application lightweight and fast. Use Vanilla TypeScript and standard DOM APIs for UI development.
 
 ### Reporting Bugs
-If you find a bug, please check if it relates to the GUI (e.g. file selection, UI glitches) or the actual conversion logic. 
-- GUI issues should be reported in this repository.
-- Conversion issues (e.g. incorrect binary output, crashes during conversion) should be reported to the `SpriteStudio-SDK` repository.
+Report bugs in this repository, conversion issues (e.g. incorrect binary output, crashes during conversion) included. If the problem looks like it is in the conversion itself, say so in the issue, and we will route it.
 
 ### Pull Requests
 1. Fork the repository.
@@ -72,9 +70,7 @@ SSConverter GUI にご関心をお寄せいただき、ありがとうござい�
 - **軽量なフロントエンド:** 本プロジェクトはアプリの軽量化のため、ReactやVueといった重いフロントエンドフレームワークを意図的に避けています。UIの実装には Vanilla TypeScript と標準的な DOM API を使用してください。
 
 ### バグの報告
-バグを発見した場合は、それがGUIに関する問題（ファイル選択が効かない、UI崩れ等）なのか、変換ロジック自体の問題なのかを切り分けてください。
-- GUIの不具合：本リポジトリに報告してください。
-- 変換の不具合（出力バイナリがおかしい、変換中にクラッシュする等）：`SpriteStudio-SDK` リポジトリへ報告してください。
+バグは、変換の不具合（出力バイナリがおかしい、変換中にクラッシュする等）も含めて、本リポジトリに報告してください。変換処理自体の問題と思われる場合は、その旨を Issue にお書きください。こちらで振り分けます。
 
 ### プルリクエスト
 1. リポジトリをフォークしてください。
