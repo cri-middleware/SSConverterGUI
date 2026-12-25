@@ -68,10 +68,10 @@ jobs:
         run: pnpm run build
 
   rust:
-    # Run on macOS rather than Linux: the app ships for macOS and Windows only,
-    # so a Linux job would need webkit2gtk system packages for a target nobody
-    # releases. macOS needs no extra system dependencies.
-    runs-on: macos-latest
+    # On Linux, though the app ships for macOS and Windows only: macOS runners
+    # run short, which keeps a pull request waiting, and the crate has no code of
+    # its own for one OS. The app job below builds the app on the two it ships for.
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout (with submodules)
@@ -108,6 +108,13 @@ jobs:
           # so saving one per PR would only fill the 10 GB quota and evict the
           # develop caches every PR restores from.
           save-if: ${{ github.ref == 'refs/heads/develop' }}
+
+      # Tauri's webview on Linux is WebKitGTK, whose crates find it with pkg-config
+      # at build time.
+      - name: Install the WebKitGTK headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev
 
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
